@@ -20,10 +20,11 @@ def _image_problem(path: str) -> str | None:
     """Return why the checked-in image is unusable, or None if it is fine."""
     if not os.path.isfile(path):
         return f"{path} is missing"
-    if os.path.getsize(path) > MAX_BYTES:
-        return f"file is {os.path.getsize(path)} bytes, over {MAX_BYTES}"
-    if os.path.getsize(path) < 1024:
-        return f"file is only {os.path.getsize(path)} bytes, too small to be a drawing"
+    size = os.path.getsize(path)
+    if size > MAX_BYTES:
+        return f"file is {size} bytes, over {MAX_BYTES}"
+    if size < 1024:
+        return f"file is only {size} bytes, too small to be a drawing"
     with open(path, "rb") as handle:
         if handle.read(len(PNG_SIGNATURE)) != PNG_SIGNATURE:
             return "file does not start with the PNG signature"
@@ -44,5 +45,6 @@ def main() -> None:
     print(f"wrote {destination} ({os.path.getsize(destination)} bytes)")
 
 
+# Entry point: copy the checked-in image and stop, no other output.
 if __name__ == "__main__":
-    main()
+    main()  # validated copy of the checked-in entry.png, nothing more
